@@ -1,0 +1,19 @@
+package com.thana.aquaticworld.entity;
+
+import com.thana.aquaticworld.AquaticWorld;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class EntityRegisters {
+
+    public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(AquaticWorld.MODID);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Seal>> SEAL = ENTITY_TYPES.registerEntityType("seal", Seal::new, MobCategory.CREATURE, builder -> builder.sized(1.25f, 0.8f).clientTrackingRange(10));
+
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(SEAL.get(), Seal.createAttributes().build());
+    }
+}
