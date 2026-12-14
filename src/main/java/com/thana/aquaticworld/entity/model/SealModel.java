@@ -6,10 +6,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -17,54 +14,49 @@ public class SealModel extends EntityModel<SealRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(AquaticWorld.MODID, "seal"), "main");
     private final ModelPart body;
+    private final ModelPart flippers;
+    private final ModelPart leftfront;
+    private final ModelPart rightfront;
+    private final ModelPart back;
     private final ModelPart head;
-
-    private final ModelPart leftFrontFlipper;
-    private final ModelPart rightFrontFlipper;
-
-    private final ModelPart leftRearFlipper;
-    private final ModelPart rightRearFlipper;
 
     public SealModel(ModelPart root) {
         super(root);
-
-        body = root.getChild("body");
-        head = root.getChild("head");
-
-        leftFrontFlipper = root.getChild("left_front_flipper");
-        rightFrontFlipper = root.getChild("right_front_flipper");
-
-        leftRearFlipper = root.getChild("left_rear_flipper");
-        rightRearFlipper = root.getChild("right_rear_flipper");
+        this.body = root.getChild("body");
+        this.flippers = this.body.getChild("flippers");
+        this.leftfront = this.flippers.getChild("leftfront");
+        this.rightfront = this.flippers.getChild("rightfront");
+        this.back = this.flippers.getChild("back");
+        this.head = root.getChild("head");
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
 
-        // Main body
-        root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-5, -6, -10, 10, 7, 20), PartPose.offset(0, 22, 0));
+        PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(34, 41).addBox(-5.0F, -7.0F, -5.0F, 10.0F, 7.0F, 16.0F, new CubeDeformation(0.0F))
+                .texOffs(57, 71).addBox(-3.0F, -4.0F, 10.0F, 6.0F, 4.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        // Head
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 28).addBox(-4, -4, -5, 8, 6, 7), PartPose.offset(0, 17, -9));
+        PartDefinition flippers = body.addOrReplaceChild("flippers", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-        // Muzzle
-        head.addOrReplaceChild("muzzle", CubeListBuilder.create().texOffs(32, 28).addBox(-2, -2, -3, 4, 3, 3), PartPose.offset(0, -1, -4));
+        PartDefinition leftfront = flippers.addOrReplaceChild("leftfront", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-        // Front left flipper
-        root.addOrReplaceChild("left_front_flipper", CubeListBuilder.create().texOffs(32, 0).addBox(-6, -0.5f, -2, 6, 1, 5), PartPose.offsetAndRotation(-4, 20, -3, 0, 0, -0.35f));
+        PartDefinition left_r1 = leftfront.addOrReplaceChild("left_r1", CubeListBuilder.create().texOffs(72, 66).addBox(-1.0F, -1.0F, -2.5F, 6.0F, 1.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(4.0F, -4.0F, -0.5F, 0.0F, 0.0F, 0.4363F));
 
-        // Front right flipper
-        root.addOrReplaceChild("right_front_flipper", CubeListBuilder.create().texOffs(32, 10).addBox(0, -0.5f, -2, 6, 1, 5), PartPose.offsetAndRotation(4, 20, -3, 0, 0, 0.35f));
+        PartDefinition rightfront = flippers.addOrReplaceChild("rightfront", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-        // Rear left flipper
-        root.addOrReplaceChild("left_rear_flipper", CubeListBuilder.create().texOffs(32, 18).addBox(-4, -0.5f, -1, 4, 1, 6), PartPose.offsetAndRotation(-1, 21, 7, 0, -0.25f, -0.15f));
+        PartDefinition right_r1 = rightfront.addOrReplaceChild("right_r1", CubeListBuilder.create().texOffs(58, 81).addBox(-5.6578F, -0.0326F, -2.5F, 6.0F, 1.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-4.0F, -5.0F, -0.5F, 0.0F, 0.0F, -0.4363F));
 
-        // Rear right flipper
-        root.addOrReplaceChild("right_rear_flipper", CubeListBuilder.create().texOffs(32, 25).addBox(0, -0.5f, -1, 4, 1, 6), PartPose.offsetAndRotation(1, 21, 7, 0, 0.25f, 0.15f));
+        PartDefinition back = flippers.addOrReplaceChild("back", CubeListBuilder.create().texOffs(34, 64).addBox(-6.0F, -2.0F, 13.0F, 12.0F, 1.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-        return LayerDefinition.create(mesh, 64, 64);
+        PartDefinition part2_r1 = back.addOrReplaceChild("part2_r1", CubeListBuilder.create().texOffs(39, 64).addBox(-6.0F, -1.0F, -1.0F, 12.0F, 0.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 20.0F, -0.2618F, 0.0F, 0.0F));
+
+        PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(34, 82).addBox(-2.0F, -1.0F, -4.0F, 4.0F, 3.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(33, 71).addBox(-4.0F, -2.0F, -3.0F, 8.0F, 6.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 17.0F, -5.0F));
+
+        return LayerDefinition.create(meshdefinition, 128, 128);
     }
+
 
     @Override
     public void setupAnim(SealRenderState state) {
@@ -74,27 +66,16 @@ public class SealModel extends EntityModel<SealRenderState> {
         head.yRot = state.yRot * Mth.DEG_TO_RAD;
         head.xRot = state.xRot * Mth.DEG_TO_RAD;
 
-        float paddle = Mth.sin(state.ageInTicks * 0.45f) * 0.25f;
+        // Swimming animation
+        float paddle = Mth.sin(state.ageInTicks * 0.45F) * 0.25F;
 
         if (state.isInWater) {
-            // Swimming animation
-            leftFrontFlipper.zRot = -0.35f - paddle;
-            rightFrontFlipper.zRot = 0.35f + paddle;
-
-            leftRearFlipper.yRot = -0.25f + paddle;
-            rightRearFlipper.yRot = 0.25f - paddle;
-
-            body.xRot = Mth.sin(state.ageInTicks * 0.15f) * 0.04f;
-
+            leftfront.zRot = 0.4363F + paddle;
+            rightfront.zRot = -0.4363F - paddle;
         } else {
             // Resting on land
-            body.xRot = 0;
-
-            leftFrontFlipper.zRot = -0.35f;
-            rightFrontFlipper.zRot = 0.35f;
-
-            leftRearFlipper.yRot = -0.25f;
-            rightRearFlipper.yRot = 0.25f;
+            leftfront.zRot = 0.4363F;
+            rightfront.zRot = -0.4363F;
         }
     }
 }

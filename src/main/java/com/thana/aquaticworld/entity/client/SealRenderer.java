@@ -1,5 +1,6 @@
 package com.thana.aquaticworld.entity.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.thana.aquaticworld.AquaticWorld;
 import com.thana.aquaticworld.entity.Seal;
 import com.thana.aquaticworld.entity.model.SealModel;
@@ -14,6 +15,14 @@ public class SealRenderer extends MobRenderer<Seal, SealRenderState, SealModel> 
 
     public SealRenderer(EntityRendererProvider.Context context) {
         super(context, new SealModel(context.bakeLayer(SealModel.LAYER)), 0.35f);
+    }
+
+    @Override
+    protected void scale(SealRenderState state, PoseStack poseStack) {
+        super.scale(state, poseStack);
+        if (state.isBaby) {
+            poseStack.scale(0.5f, 0.5f, 0.5f);
+        }
     }
 
     @Override

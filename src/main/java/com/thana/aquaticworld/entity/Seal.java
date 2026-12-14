@@ -1,10 +1,12 @@
 package com.thana.aquaticworld.entity;
 
+import com.thana.aquaticworld.sound.SoundRegisters;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -20,7 +22,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import org.jspecify.annotations.Nullable;
 
 public class Seal extends Animal {
 
@@ -35,6 +36,17 @@ public class Seal extends Animal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 10).add(Attributes.MOVEMENT_SPEED, 0.2f).add(Attributes.FOLLOW_RANGE, 16.0f);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        if (!this.level().isClientSide()) {
+            if (this.isInWater() && this.getDeltaMovement().lengthSqr() > 0.01 && this.getRandom().nextInt(200) == 0) {
+               this.playSound(SoundRegisters.SEAL_SWIM.value(), 0.7f, 0.9f + random.nextFloat() * 0.2f);
+            }
+        }
     }
 
     @Override
@@ -71,8 +83,13 @@ public class Seal extends Animal {
     }
 
     @Override
-    public @Nullable AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        return EntityRegisters.SEAL.get().create(serverLevel, EntitySpawnReason.BREEDING);
+    public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
+        Seal child = EntityRegisters.SEAL.get().create(serverLevel, EntitySpawnReason.BREEDING);
+        if (child != null) {
+            child.setVariant(this.getVariant());
+            child.setBaby(true);
+        }
+        return child;
     }
 
     @Override
@@ -87,6 +104,21 @@ public class Seal extends Animal {
         super.readAdditionalSaveData(input);
 
         this.setVariant(Variant.byId(input.getIntOr("SealVariant", 0)));
+    }
+
+    @Override
+    public SoundEvent getAmbientSound() {
+        return this.isBaby() ? SoundRegisters.SEAL_BABY_AMBIENT.value() : SoundRegisters.SEAL_AMBIENT.value();
+    }
+
+    @Override
+    public SoundEvent getHurtSound(DamageSource source) {
+        return SoundRegisters.SEAL_HURT.value();
+    }
+
+    @Override
+    public SoundEvent getDeathSound() {
+        return SoundRegisters.SEAL_DEATH.value();
     }
 
     public Variant getVariant() {

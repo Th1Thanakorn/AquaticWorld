@@ -11,7 +11,7 @@ public class EntityRegisters {
 
     public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(AquaticWorld.MODID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<Seal>> SEAL = ENTITY_TYPES.registerEntityType("seal", Seal::new, MobCategory.CREATURE, builder -> builder.sized(1.25f, 0.8f).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<Seal>> SEAL = ENTITY_TYPES.registerEntityType("seal", Seal::new, MobCategory.CREATURE, builder -> builder.sized(0.95f, 0.7f).clientTrackingRange(10));
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(SEAL.get(), Seal.createAttributes().build());

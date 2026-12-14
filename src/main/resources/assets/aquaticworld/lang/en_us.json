@@ -1,4 +1,11 @@
 {
   "entity.aquaticworld.seal": "Seal",
-  "item.aquaticworld.seal_spawn_egg": "Seal Spawn Egg"
+
+  "item.aquaticworld.seal_spawn_egg": "Seal Spawn Egg",
+
+  "subtitles.aquaticworld.seal_ambient": "Seal calls",
+  "subtitles.aquaticworld.seal_baby_ambient": "Baby seal calls",
+  "subtitles.aquaticworld.seal_hurt": "Seal cries",
+  "subtitles.aquaticworld.seal_death": "Seal dies",
+  "subtitles.aquaticworld.seal_swim": "Seal vocalizes"
 }

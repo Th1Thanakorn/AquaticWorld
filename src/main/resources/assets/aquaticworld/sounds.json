@@ -1,0 +1,35 @@
+{
+  "seal_ambient": {
+    "subtitle": "subtitles.aquaticworld.seal_ambient",
+    "sounds": [
+      "aquaticworld:entity/seal/ambient_1",
+      "aquaticworld:entity/seal/ambient_2",
+      "aquaticworld:entity/seal/ambient_3"
+    ]
+  },
+  "seal_baby_ambient": {
+    "subtitle": "subtitles.aquaticworld.seal_baby_ambient",
+    "sounds": [
+      "aquaticworld:entity/seal/baby_ambient_1",
+      "aquaticworld:entity/seal/baby_ambient_2"
+    ]
+  },
+  "seal_hurt": {
+    "subtitle": "subtitles.aquaticworld.seal_hurt",
+    "sounds": [
+      "aquaticworld:entity/seal/hurt"
+    ]
+  },
+  "seal_death": {
+    "subtitle": "subtitles.aquaticworld.seal_death",
+    "sounds": [
+      "aquaticworld:entity/seal/death"
+    ]
+  },
+  "seal_swim": {
+    "subtitle": "subtitles.aquaticworld.seal_swim",
+    "sounds": [
+      "aquaticworld:entity/seal/swim"
+    ]
+  }
+}
