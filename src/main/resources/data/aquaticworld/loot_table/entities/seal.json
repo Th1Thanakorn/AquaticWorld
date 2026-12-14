@@ -19,7 +19,10 @@
             {
               "type": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
-              "count": 1,
+              "count": {
+                "type": "minecraft:constant",
+                "value": 1
+              },
               "limit": 5
             }
           ]
@@ -28,18 +31,16 @@
     },
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.25
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:salmon"
         }
-      ]
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.25
+      }
     }
   ]
 }

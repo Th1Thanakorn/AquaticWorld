@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import net.minecraft.world.level.Level;
 
+// For polar bears to attack seals
 public class AttackSealGoal extends NearestAttackableTargetGoal<Seal> {
 
     private final PolarBear bear;
