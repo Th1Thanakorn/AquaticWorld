@@ -1,6 +1,7 @@
-package com.thana.aquaticworld.entity;
+package com.thana.aquaticworld.registers;
 
 import com.thana.aquaticworld.AquaticWorld;
+import com.thana.aquaticworld.entity.Seal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;

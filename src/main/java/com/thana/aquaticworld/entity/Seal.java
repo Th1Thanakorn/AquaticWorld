@@ -2,7 +2,8 @@ package com.thana.aquaticworld.entity;
 
 import com.thana.aquaticworld.entity.ai.RandomBeachGoal;
 import com.thana.aquaticworld.entity.ai.SurfaceSwimmingGoal;
-import com.thana.aquaticworld.sound.SoundRegisters;
+import com.thana.aquaticworld.registers.EntityRegisters;
+import com.thana.aquaticworld.registers.SoundRegisters;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;

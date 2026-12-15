@@ -1,6 +1,6 @@
 package com.thana.aquaticworld;
 
-import com.thana.aquaticworld.entity.EntityRegisters;
+import com.thana.aquaticworld.registers.EntityRegisters;
 import com.thana.aquaticworld.entity.client.SealRenderer;
 import com.thana.aquaticworld.entity.model.SealModel;
 import net.neoforged.api.distmarker.Dist;

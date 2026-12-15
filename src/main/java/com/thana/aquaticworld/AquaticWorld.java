@@ -1,8 +1,6 @@
 package com.thana.aquaticworld;
 
-import com.thana.aquaticworld.entity.EntityRegisters;
-import com.thana.aquaticworld.item.ItemRegisters;
-import com.thana.aquaticworld.sound.SoundRegisters;
+import com.thana.aquaticworld.registers.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -22,6 +20,8 @@ public class AquaticWorld {
         EntityRegisters.ENTITY_TYPES.register(eventBus);
         ItemRegisters.ITEMS.register(eventBus);
         SoundRegisters.SOUND_EVENTS.register(eventBus);
+        DataComponentRegisters.DATA_COMPONENTS.register(eventBus);
+        RecipeRegisters.RECIPE_SERIALIZERS.register(eventBus);
 
         eventBus.addListener(EntityRegisters::registerAttributes);
         eventBus.addListener(ItemRegisters::addCreative);

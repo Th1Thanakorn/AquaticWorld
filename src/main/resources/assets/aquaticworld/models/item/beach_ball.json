@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aquaticworld:item/beach_ball_base",
+    "layer1": "aquaticworld:item/beach_ball_primary_color",
+    "layer2": "aquaticworld:item/beach_ball_secondary_color"
+  }
+}

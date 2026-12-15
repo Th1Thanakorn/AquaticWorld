@@ -1,6 +1,7 @@
 package com.thana.aquaticworld.entity;
 
 import com.thana.aquaticworld.AquaticWorld;
+import com.thana.aquaticworld.registers.EntityRegisters;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;

@@ -1,4 +1,4 @@
-package com.thana.aquaticworld.sound;
+package com.thana.aquaticworld.registers;
 
 import com.thana.aquaticworld.AquaticWorld;
 import net.minecraft.core.registries.Registries;
