@@ -1,6 +1,7 @@
-package com.thana.aquaticworld.item.model;
+package com.thana.aquaticworld.events;
 
 import com.thana.aquaticworld.AquaticWorld;
+import com.thana.aquaticworld.item.model.BeachBallTintSource;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;

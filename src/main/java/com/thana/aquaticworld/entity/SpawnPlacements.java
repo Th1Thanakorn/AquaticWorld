@@ -64,8 +64,6 @@ public class SpawnPlacements {
 
     @SubscribeEvent
     public static void registerSpawnEvents(RegisterSpawnPlacementsEvent event) {
-        System.out.println("[AquaticWorld] Registering test spawn placement!");
-
         event.register(EntityRegisters.SEAL.get(), SEAL_PLACEMENT, Heightmap.Types.WORLD_SURFACE, (type, level, reason, pos, random) -> random.nextFloat() < 0.05f, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

@@ -1,4 +1,4 @@
-package com.thana.aquaticworld.entity.client;
+package com.thana.aquaticworld.entity.client.state;
 
 import com.thana.aquaticworld.entity.Seal;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;

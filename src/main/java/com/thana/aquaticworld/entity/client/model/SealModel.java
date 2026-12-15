@@ -1,7 +1,7 @@
-package com.thana.aquaticworld.entity.model;
+package com.thana.aquaticworld.entity.client.model;
 
 import com.thana.aquaticworld.AquaticWorld;
-import com.thana.aquaticworld.entity.client.SealRenderState;
+import com.thana.aquaticworld.entity.client.state.SealRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

@@ -33,7 +33,13 @@ public class BeachBallItem extends Item {
         ItemStack itemStack = player.getItemInHand(hand);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f + 0.8f));
         if (level instanceof ServerLevel serverLevel) {
-            Projectile.spawnProjectileFromRotation(BeachBall::new, serverLevel, itemStack, player, 0.0f, PROJECTILE_SHOOT_POWER, 1.0f);
+            DyeColor primary = itemStack.getOrDefault(DataComponentRegisters.PRIMARY_COLOR.get(), DyeColor.WHITE);
+            DyeColor secondary = itemStack.getOrDefault(DataComponentRegisters.SECONDARY_COLOR.get(), DyeColor.RED);
+
+            BeachBall ball = new BeachBall(serverLevel, player, primary, secondary);
+            ball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, PROJECTILE_SHOOT_POWER, 1.0f);
+
+            serverLevel.addFreshEntity(ball);
         }
 
         player.awardStat(Stats.ITEM_USED.get(this));
