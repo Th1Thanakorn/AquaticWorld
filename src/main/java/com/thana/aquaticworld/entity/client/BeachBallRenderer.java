@@ -1,7 +1,6 @@
 package com.thana.aquaticworld.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import com.thana.aquaticworld.AquaticWorld;
 import com.thana.aquaticworld.entity.BeachBall;
 import com.thana.aquaticworld.entity.client.model.BeachBallModel;
@@ -14,12 +13,11 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 public class BeachBallRenderer extends EntityRenderer<BeachBall, BeachBallRenderState> {
 
-    private static final Identifier BASE_TEXTURES = Identifier.fromNamespaceAndPath(AquaticWorld.MODID, "textures/entity/beach_ball_base.png");
-    private static final Identifier PRIMARY_COLOR_TEXTURES = Identifier.fromNamespaceAndPath(AquaticWorld.MODID, "textures/entity/beach_ball_primary_color.png");
-    private static final Identifier SECONDARY_COLOR_TEXTURES = Identifier.fromNamespaceAndPath(AquaticWorld.MODID, "textures/entity/beach_ball_secondary_color.png");
+    private static final Identifier TEXTURES = Identifier.fromNamespaceAndPath(AquaticWorld.MODID, "textures/entity/beach_ball.png");
 
     private final BeachBallModel model;
 
@@ -41,8 +39,10 @@ public class BeachBallRenderer extends EntityRenderer<BeachBall, BeachBallRender
         state.primaryColor = ColorHelper.textureARGB(entity.getPrimaryColor());
         state.secondaryColor = ColorHelper.textureARGB(entity.getSecondaryColor());
 
-        state.xRot = entity.getXRot(partialTicks);
-        state.yRot = entity.getYRot(partialTicks);
+        boolean inWater = entity.getFluidHeight(NeoForgeMod.WATER_TYPE.value()) > 0.0;
+
+        state.xRot = inWater ? 0.0f : entity.getXRot(partialTicks);
+        state.yRot = inWater ? 0.0f : entity.getYRot(partialTicks);
 
         state.spin = entity.getSpinAngle();
     }
@@ -52,17 +52,16 @@ public class BeachBallRenderer extends EntityRenderer<BeachBall, BeachBallRender
         super.submit(state, poseStack, collector, camera);
         model.setupAnim(state);
         poseStack.pushPose();
-
         model.getBody().translateAndRotate(poseStack);
 
         // Base
-        collector.order(-1).submitModelPart(model.getBase(), poseStack, RenderTypes.entityCutout(BASE_TEXTURES), state.lightCoords, OverlayTexture.NO_OVERLAY, null, 0xffffffff, state.outlineColor);
+        collector.order(-1).submitModelPart(model.getBase(), poseStack, RenderTypes.entityCutout(TEXTURES), state.lightCoords, OverlayTexture.NO_OVERLAY, null, 0xffffffff, state.outlineColor);
 
-        // primary
-        collector.order(0).submitModelPart(model.getPrimary(), poseStack, RenderTypes.entityCutout(PRIMARY_COLOR_TEXTURES), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.primaryColor, state.outlineColor);
+        // Primary
+        collector.order(0).submitModelPart(model.getPrimary(), poseStack, RenderTypes.entityCutout(TEXTURES), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.primaryColor, state.outlineColor);
 
-        // secondary
-        collector.order(0).submitModelPart(model.getSecondary(), poseStack, RenderTypes.entityCutout(SECONDARY_COLOR_TEXTURES), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.secondaryColor, state.outlineColor);
+        // Secondary
+        collector.order(0).submitModelPart(model.getSecondary(), poseStack, RenderTypes.entityCutout(TEXTURES), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.secondaryColor, state.outlineColor);
         poseStack.popPose();
     }
 }

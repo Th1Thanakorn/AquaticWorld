@@ -14,7 +14,7 @@ public class EntityRegisters {
     public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(AquaticWorld.MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<Seal>> SEAL = ENTITY_TYPES.registerEntityType("seal", Seal::new, MobCategory.CREATURE, builder -> builder.sized(0.95f, 0.7f).clientTrackingRange(10));
-    public static final DeferredHolder<EntityType<?>, EntityType<BeachBall>> BEACH_BALL = ENTITY_TYPES.registerEntityType("beach_ball", BeachBall::new, MobCategory.MISC, builder -> builder.sized(0.75f, 0.625f).clientTrackingRange(4).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<BeachBall>> BEACH_BALL = ENTITY_TYPES.registerEntityType("beach_ball", BeachBall::new, MobCategory.MISC, builder -> builder.sized(0.75f, 0.625f).clientTrackingRange(4).updateInterval(1).setShouldReceiveVelocityUpdates(true));
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(SEAL.get(), Seal.createAttributes().build());
