@@ -27,7 +27,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForgeMod;
-import org.jspecify.annotations.Nullable;
 
 public class BeachBall extends ThrowableProjectile {
 
@@ -35,7 +34,7 @@ public class BeachBall extends ThrowableProjectile {
     private static final double BOUNCE_STRENGTH = 0.45d;
     private static final double BOUNCE_DAMPING = 0.92d;
     private static final double MIN_BOUNCE_SPEED = 0.08d;
-    private static final double GROUND_FRICTION = 0.80d;
+    private static final double GROUND_FRICTION = 0.85d;
     private static final double REST_SPEED_SQR = 0.0001d;
     private boolean restingOnGround = false;
 
@@ -92,20 +91,23 @@ public class BeachBall extends ThrowableProjectile {
         double waterHeight = getFluidHeight(NeoForgeMod.WATER_TYPE.value());
         boolean inWater = waterHeight > 0.0;
 
-        if (!this.level().isClientSide() && this.restingOnGround) {
+        if (!this.level().isClientSide()) {
             if (inWater) {
                 this.restingOnGround = false;
                 this.setNoGravity(false);
             }
             else {
                 boolean supported = !this.level().noBlockCollision(this, this.getBoundingBox().move(0.0, -0.02, 0.0));
-                if (!supported) {
+                if (supported && Math.abs(getDeltaMovement().y) < MIN_BOUNCE_SPEED) {
+                    this.restingOnGround = true;
+                    this.setNoGravity(true);
+                }
+                else if (!supported) {
                     this.restingOnGround = false;
                     this.setNoGravity(false);
                 }
-                else {
+                if (this.restingOnGround) {
                     Vec3 velocity = getDeltaMovement();
-
                     double vx = velocity.x * GROUND_FRICTION;
                     double vz = velocity.z * GROUND_FRICTION;
                     if (vx * vx + vz * vz < REST_SPEED_SQR) {
@@ -237,13 +239,20 @@ public class BeachBall extends ThrowableProjectile {
     }
 
     @Override
-    public boolean canBeCollidedWith(@Nullable Entity other) {
-        return !this.isRemoved() && other != this;
+    public void push(Entity entity) {
+        super.push(entity);
+        if (!this.level().isClientSide()) {
+            this.syncVelocity = true;
+            entity.syncVelocity = true;
+
+            this.restingOnGround = false;
+            this.setNoGravity(false);
+        }
     }
 
     @Override
     public boolean isPushable() {
-        return true;
+        return !this.isRemoved();
     }
 
     @Override
@@ -276,5 +285,16 @@ public class BeachBall extends ThrowableProjectile {
 
     public float getSpinAngle() {
         return this.getEntityData().get(SPIN_ANGLE);
+    }
+
+    public void toss(Vec3 velocity) {
+        if (this.level().isClientSide()) {
+            return;
+        }
+
+        this.restingOnGround = false;
+        this.setNoGravity(false);
+        this.setDeltaMovement(velocity);
+        this.syncVelocity = true;
     }
 }

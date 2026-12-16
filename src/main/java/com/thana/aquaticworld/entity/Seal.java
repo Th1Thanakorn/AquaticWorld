@@ -1,6 +1,8 @@
 package com.thana.aquaticworld.entity;
 
+import com.thana.aquaticworld.entity.ai.FindBeachBallGoal;
 import com.thana.aquaticworld.entity.ai.RandomBeachGoal;
+import com.thana.aquaticworld.entity.ai.RandomlyTossBeachBallGoal;
 import com.thana.aquaticworld.entity.ai.SurfaceSwimmingGoal;
 import com.thana.aquaticworld.registers.EntityRegisters;
 import com.thana.aquaticworld.registers.SoundRegisters;
@@ -85,14 +87,16 @@ public class Seal extends Animal {
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(0, new PanicGoal(this, 1.2f));
-        this.goalSelector.addGoal(1, new BreedGoal(this, 1.0f));
-        this.goalSelector.addGoal(2, new TemptGoal(this, 1.1f, this::isFood, false));
-        this.goalSelector.addGoal(3, new FollowParentGoal(this, 1.1f));
-        this.goalSelector.addGoal(4, new RandomBeachGoal(this, 1.5f));
-        this.goalSelector.addGoal(5, new SurfaceSwimmingGoal(this, 1.5f, 40));
-        this.goalSelector.addGoal(6, new RandomStrollGoal(this, 0.8f));
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0f));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(1, new BreedGoal(this, 1.1f));
+        this.goalSelector.addGoal(2, new TemptGoal(this, 1.2f, this::isFood, false));
+        this.goalSelector.addGoal(3, new FollowParentGoal(this, 1.2f));
+        this.goalSelector.addGoal(4, new FindBeachBallGoal(this, 1.1f, 16));
+        this.goalSelector.addGoal(5, new RandomlyTossBeachBallGoal(this));
+        this.goalSelector.addGoal(6, new RandomBeachGoal(this, 1.4f));
+        this.goalSelector.addGoal(7, new SurfaceSwimmingGoal(this, 1.4f, 40));
+        this.goalSelector.addGoal(8, new RandomStrollGoal(this, 0.8f));
+        this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 6.0f));
+        this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
     }
 
     @Override
