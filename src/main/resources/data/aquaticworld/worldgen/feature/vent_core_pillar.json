@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:single_block_pillar",
+  "block": {
+    "type": "minecraft:simple",
+    "state": {
+      "id": "minecraft:smooth_basalt"
+    }
+  },
+  "can_replace": {
+    "type": "minecraft:any_of",
+    "predicates": [
+      {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:water"
+      },
+      {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:smooth_basalt"
+      }
+    ]
+  },
+  "direction": "up",
+  "chance_to_continue": 0.68,
+  "cap_feature": "aquaticworld:vent_mouth_at_origin"
+}

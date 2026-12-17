@@ -27,7 +27,10 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = "ForgeMaven"
+        url = "https://maven.minecraftforge.net/releases/"
+    }
 }
 
 base {
@@ -111,6 +114,7 @@ configurations {
 }
 
 dependencies {
+    implementation "com.github.glitchfiend:TerraBlender-neoforge:26.3-26.3.0.0.9"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

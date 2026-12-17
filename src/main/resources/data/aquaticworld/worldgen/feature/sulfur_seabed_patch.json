@@ -1,0 +1,30 @@
+
+{
+  "type": "minecraft:disk",
+  "state_provider": {
+    "type": "minecraft:simple",
+    "state": {
+      "id": "minecraft:sulfur"
+    }
+  },
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 2,
+    "max_inclusive": 4
+  },
+  "half_height": 0,
+  "target": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:gravel",
+      "minecraft:sand",
+      "minecraft:clay",
+      "minecraft:stone",
+      "minecraft:andesite",
+      "minecraft:diorite",
+      "minecraft:granite",
+      "minecraft:deepslate",
+      "minecraft:tuff"
+    ]
+  }
+}

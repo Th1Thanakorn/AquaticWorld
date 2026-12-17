@@ -1,0 +1,20 @@
+
+{
+  "feature": "aquaticworld:vent_chimney_cluster",
+  "placement": [
+    {
+      "type": "minecraft:random_chance",
+      "chance": 0.2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

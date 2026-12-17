@@ -5,9 +5,13 @@
   "item.aquaticworld.rubber_ball": "Rubber Ball",
   "item.aquaticworld.beach_ball": "Beach Ball",
 
+  "block.aquaticworld.vent_mouth": "Vent Mouth",
+
   "subtitles.aquaticworld.seal_ambient": "Seal calls",
   "subtitles.aquaticworld.seal_baby_ambient": "Baby seal calls",
   "subtitles.aquaticworld.seal_hurt": "Seal cries",
   "subtitles.aquaticworld.seal_death": "Seal dies",
-  "subtitles.aquaticworld.seal_swim": "Seal vocalizes"
+  "subtitles.aquaticworld.seal_swim": "Seal vocalizes",
+
+  "biome.aquaticworld.hydrothermal_vent_fields": "Hydrothermal Vent Fields"
 }

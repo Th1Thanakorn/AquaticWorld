@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:overlay",
+  "features": [
+    "aquaticworld:vent_chimney_at_origin",
+    "aquaticworld:sulfur_patch_at_origin",
+    "aquaticworld:vent_core_pillar_at_origin"
+  ]
+}
