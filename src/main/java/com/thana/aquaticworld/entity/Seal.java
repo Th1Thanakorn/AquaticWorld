@@ -1,9 +1,9 @@
 package com.thana.aquaticworld.entity;
 
-import com.thana.aquaticworld.entity.ai.FindBeachBallGoal;
-import com.thana.aquaticworld.entity.ai.RandomBeachGoal;
-import com.thana.aquaticworld.entity.ai.RandomlyTossBeachBallGoal;
-import com.thana.aquaticworld.entity.ai.SurfaceSwimmingGoal;
+import com.thana.aquaticworld.entity.ai.goals.FindBeachBallGoal;
+import com.thana.aquaticworld.entity.ai.goals.RandomBeachGoal;
+import com.thana.aquaticworld.entity.ai.goals.RandomlyTossBeachBallGoal;
+import com.thana.aquaticworld.entity.ai.goals.SurfaceSwimmingGoal;
 import com.thana.aquaticworld.registers.EntityRegisters;
 import com.thana.aquaticworld.registers.SoundRegisters;
 import net.minecraft.core.BlockPos;

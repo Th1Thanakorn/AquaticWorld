@@ -1,17 +1,24 @@
 {
   "entity.aquaticworld.seal": "Seal",
+  "entity.aquaticworld.sulfur_vent_crab": "Sulfur Vent Crab",
 
   "item.aquaticworld.seal_spawn_egg": "Seal Spawn Egg",
+  "item.aquaticworld.sulfur_vent_crab_spawn_egg": "Sulfur Vent Crab Spawn Egg",
   "item.aquaticworld.rubber_ball": "Rubber Ball",
   "item.aquaticworld.beach_ball": "Beach Ball",
+  "item.aquaticworld.sulfur_crystal": "Sulfur Crystal",
 
   "block.aquaticworld.vent_mouth": "Vent Mouth",
+  "block.aquaticworld.sulfur_deposit": "Sulfur Deposit",
 
   "subtitles.aquaticworld.seal_ambient": "Seal calls",
   "subtitles.aquaticworld.seal_baby_ambient": "Baby seal calls",
   "subtitles.aquaticworld.seal_hurt": "Seal cries",
   "subtitles.aquaticworld.seal_death": "Seal dies",
   "subtitles.aquaticworld.seal_swim": "Seal vocalizes",
+  "subtitles.aquaticworld.ambient.hydrothermal_vent_fields.loop": "Hydrothermal vent fields ambient",
+  "subtitles.aquaticworld.ambient.hydrothermal_vent_fields.mood": "Hydrothermal vent fields ambient",
+  "subtitles.aquaticworld.ambient.hydrothermal_vent_fields.additions": "Hydrothermal vent fields ambient",
 
   "biome.aquaticworld.hydrothermal_vent_fields": "Hydrothermal Vent Fields"
 }

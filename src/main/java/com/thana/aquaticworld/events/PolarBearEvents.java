@@ -1,7 +1,7 @@
 package com.thana.aquaticworld.events;
 
 import com.thana.aquaticworld.AquaticWorld;
-import com.thana.aquaticworld.entity.ai.AttackSealGoal;
+import com.thana.aquaticworld.entity.ai.goals.AttackSealGoal;
 import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

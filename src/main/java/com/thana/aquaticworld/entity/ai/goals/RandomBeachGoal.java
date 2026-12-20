@@ -1,4 +1,4 @@
-package com.thana.aquaticworld.entity.ai;
+package com.thana.aquaticworld.entity.ai.goals;
 
 import com.thana.aquaticworld.entity.Seal;
 import com.thana.aquaticworld.entity.SpawnPlacements;

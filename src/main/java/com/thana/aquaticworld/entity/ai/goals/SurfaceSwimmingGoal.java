@@ -1,4 +1,4 @@
-package com.thana.aquaticworld.entity.ai;
+package com.thana.aquaticworld.entity.ai.goals;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;

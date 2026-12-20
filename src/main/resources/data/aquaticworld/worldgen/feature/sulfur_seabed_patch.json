@@ -4,7 +4,7 @@
   "state_provider": {
     "type": "minecraft:simple",
     "state": {
-      "id": "minecraft:sulfur"
+      "id": "aquaticworld:sulfur_deposit"
     }
   },
   "radius": {

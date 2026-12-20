@@ -31,5 +31,23 @@
     "sounds": [
       "aquaticworld:entity/seal/swim"
     ]
+  },
+  "ambient.hydrothermal_vent_fields.loop": {
+    "sounds": [
+      {
+        "name": "aquaticworld:ambient/hydrothermal_vent_fields/loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.hydrothermal_vent_fields.additions": {
+    "sounds": [
+      "aquaticworld:ambient/hydrothermal_vent_fields/additions"
+    ]
+  },
+  "ambient.hydrothermal_vent_fields.mood": {
+    "sounds": [
+      "aquaticworld:ambient/hydrothermal_vent_fields/mood"
+    ]
   }
 }

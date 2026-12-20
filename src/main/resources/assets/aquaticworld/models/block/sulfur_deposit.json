@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "aquaticworld:block/sulfur_deposit",
+    "particle": "aquaticworld:block/sulfur_deposit"
+  }
+}

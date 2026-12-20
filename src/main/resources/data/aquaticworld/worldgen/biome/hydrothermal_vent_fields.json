@@ -1,4 +1,3 @@
-
 {
   "attributes": {
     "minecraft:visual/fog_color": "#18242b",
@@ -78,6 +77,36 @@
         }
       },
       "modifier": "overlay"
+    },
+    "minecraft:audio/ambient_sounds": {
+      "loop": "aquaticworld:ambient.hydrothermal_vent_fields.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "aquaticworld:ambient.hydrothermal_vent_fields.mood",
+        "tick_delay": 10000
+      },
+      "additions": {
+        "sound": "aquaticworld:ambient.hydrothermal_vent_fields.additions",
+        "tick_chance": 0.001
+      }
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.015
+        },
+        {
+          "particle": {
+            "type": "minecraft:sulfur_bubbles"
+          },
+          "probability": 0.003
+        }
+      ],
+      "modifier": "append"
     }
   },
   "carvers": [
