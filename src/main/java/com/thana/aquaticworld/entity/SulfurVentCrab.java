@@ -4,9 +4,7 @@ import com.thana.aquaticworld.entity.ai.SulfurVentCrabAi;
 import com.thana.aquaticworld.registers.BrainRegisters;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,6 +30,10 @@ public class SulfurVentCrab extends WaterAnimal {
 
     private static final Brain.Provider<SulfurVentCrab> BRAIN_PROVIDER = Brain.provider(SENSOR_TYPES, var0 -> SulfurVentCrabAi.getActivities());
 
+    private static final int ATTACK_ANIMATION_DURATION = 12;
+
+    private int attackAnimationRemainingTicks = 0;
+
     public SulfurVentCrab(EntityType<? extends WaterAnimal> type, Level level) {
         super(type, level);
     }
@@ -41,6 +43,11 @@ public class SulfurVentCrab extends WaterAnimal {
         AmphibiousPathNavigation nav = new AmphibiousPathNavigation(this, level);
         nav.setCanFloat(true);
         return nav;
+    }
+
+    @Override
+    protected void handleAirSupply(ServerLevel level, int preTickAirSupply) {
+        this.setAirSupply(this.getMaxAirSupply());
     }
 
     // new Minecraft AI structure
@@ -73,6 +80,42 @@ public class SulfurVentCrab extends WaterAnimal {
             SulfurVentCrabAi.wasHurtBy(level, this, attacker);
         }
         return wasHurt;
+    }
+
+    @Override
+    public boolean doHurtTarget(ServerLevel level, Entity target) {
+        if (!(target instanceof LivingEntity)) {
+            return false;
+        }
+        this.attackAnimationRemainingTicks = ATTACK_ANIMATION_DURATION;
+        this.level().broadcastEntityEvent(this, EntityEvent.START_ATTACKING);
+        return super.doHurtTarget(level, target);
+    }
+
+    @Override
+    public void aiStep() {
+        if (this.attackAnimationRemainingTicks > 0) {
+            this.attackAnimationRemainingTicks--;
+        }
+        super.aiStep();
+    }
+
+    @Override
+    public void handleEntityEvent(@EntityEvent.Value byte id) {
+        if (id == EntityEvent.START_ATTACKING) {
+            this.attackAnimationRemainingTicks = ATTACK_ANIMATION_DURATION;
+        }
+        else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    public boolean isAttackAnimating() {
+        return this.attackAnimationRemainingTicks > 0;
+    }
+
+    public float getAttackAnimationProgress(float partialTicks) {
+        return (ATTACK_ANIMATION_DURATION + this.attackAnimationRemainingTicks + partialTicks) / ATTACK_ANIMATION_DURATION;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

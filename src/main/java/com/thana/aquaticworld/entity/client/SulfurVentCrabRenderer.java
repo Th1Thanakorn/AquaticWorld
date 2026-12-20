@@ -3,12 +3,12 @@ package com.thana.aquaticworld.entity.client;
 import com.thana.aquaticworld.AquaticWorld;
 import com.thana.aquaticworld.entity.SulfurVentCrab;
 import com.thana.aquaticworld.entity.client.model.SulfurVentCrabModel;
+import com.thana.aquaticworld.entity.client.state.SulfurVentCrabRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
-public class SulfurVentCrabRenderer extends MobRenderer<SulfurVentCrab, LivingEntityRenderState, SulfurVentCrabModel> {
+public class SulfurVentCrabRenderer extends MobRenderer<SulfurVentCrab, SulfurVentCrabRenderState, SulfurVentCrabModel> {
 
     private static final Identifier TEXTURES = Identifier.fromNamespaceAndPath(AquaticWorld.MODID, "textures/entity/sulfur_vent_crab.png");
 
@@ -17,12 +17,19 @@ public class SulfurVentCrabRenderer extends MobRenderer<SulfurVentCrab, LivingEn
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
-        return new LivingEntityRenderState();
+    public void extractRenderState(SulfurVentCrab entity, SulfurVentCrabRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.attacking = entity.isAttackAnimating();
+        state.attackProgress = state.attacking ? entity.getAttackAnimationProgress(partialTicks) : 0.0f;
     }
 
     @Override
-    public Identifier getTextureLocation(LivingEntityRenderState state) {
+    public SulfurVentCrabRenderState createRenderState() {
+        return new SulfurVentCrabRenderState();
+    }
+
+    @Override
+    public Identifier getTextureLocation(SulfurVentCrabRenderState state) {
         return TEXTURES;
     }
 }
