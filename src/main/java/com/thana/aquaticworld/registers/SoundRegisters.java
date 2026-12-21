@@ -11,11 +11,11 @@ public class SoundRegisters {
 
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, AquaticWorld.MODID);
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_AMBIENT = register("seal_ambient");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_BABY_AMBIENT = register("seal_baby_ambient");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_HURT = register("seal_hurt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_DEATH = register("seal_death");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_SWIM = register("seal_swim");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_AMBIENT = register("entity.seal.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_BABY_AMBIENT = register("entity.seal.baby_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_HURT = register("entity.seal.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_DEATH = register("entity.seal.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEAL_SWIM = register("entity.seal.swim");
     public static final DeferredHolder<SoundEvent, SoundEvent> VENT_FIELD_LOOP = register("ambient.hydrothermal_vent_fields.loop");
     public static final DeferredHolder<SoundEvent, SoundEvent> VENT_FIELD_ADDITIONS = register("ambient.hydrothermal_vent_fields.additions");
     public static final DeferredHolder<SoundEvent, SoundEvent> VENT_FIELD_MOOD = register("ambient.hydrothermal_vent_fields.mood");

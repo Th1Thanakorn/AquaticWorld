@@ -1,8 +1,13 @@
 package com.thana.aquaticworld.entity;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.thana.aquaticworld.entity.ai.SulfurVentCrabAi;
 import com.thana.aquaticworld.registers.BrainRegisters;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
@@ -29,13 +34,24 @@ public class SulfurVentCrab extends WaterAnimal {
     );
 
     private static final Brain.Provider<SulfurVentCrab> BRAIN_PROVIDER = Brain.provider(SENSOR_TYPES, var0 -> SulfurVentCrabAi.getActivities());
+    private static final EntityDataAccessor<Boolean> RESTING = SynchedEntityData.defineId(SulfurVentCrab.class, EntityDataSerializers.BOOLEAN);
 
     private static final int ATTACK_ANIMATION_DURATION = 12;
 
     private int attackAnimationRemainingTicks = 0;
+    private float swimmingBlend;
+    private float previousSwimmingBlend;
+    private float restingBlend;
+    private float previousRestingBlend;
 
     public SulfurVentCrab(EntityType<? extends WaterAnimal> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
+        super.defineSynchedData(entityData);
+        entityData.define(RESTING, false);
     }
 
     @Override
@@ -71,6 +87,11 @@ public class SulfurVentCrab extends WaterAnimal {
         super.customServerAiStep(level);
         this.getBrain().tick(level, this);
         SulfurVentCrabAi.updateActivity(this);
+
+        boolean resting = this.getBrain().hasMemoryValue(BrainRegisters.RESTING.get());
+        if (this.getEntityData().get(RESTING) != resting) {
+            this.getEntityData().set(RESTING, resting);
+        }
     }
 
     @Override
@@ -97,6 +118,13 @@ public class SulfurVentCrab extends WaterAnimal {
         if (this.attackAnimationRemainingTicks > 0) {
             this.attackAnimationRemainingTicks--;
         }
+        // smooth animation
+        if (this.level().isClientSide()) {
+            this.previousSwimmingBlend = this.swimmingBlend;
+            this.previousRestingBlend = this.restingBlend;
+            this.swimmingBlend = approach(this.swimmingBlend, this.isInWater() ? 1.0f : 0.0f, 0.15f);
+            this.restingBlend = approach(this.restingBlend, this.isResting() ? 1.0f : 0.0f, 0.15f);
+        }
         super.aiStep();
     }
 
@@ -118,6 +146,18 @@ public class SulfurVentCrab extends WaterAnimal {
         return (ATTACK_ANIMATION_DURATION + this.attackAnimationRemainingTicks + partialTicks) / ATTACK_ANIMATION_DURATION;
     }
 
+    public boolean isResting() {
+        return this.getEntityData().get(RESTING);
+    }
+
+    public float getSwimmingBlend(float partialTicks) {
+        return Mth.lerp(partialTicks, this.previousSwimmingBlend, this.swimmingBlend);
+    }
+
+    public float getRestingBlend(float partialTicks) {
+        return Mth.lerp(partialTicks, this.previousRestingBlend, this.restingBlend);
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createLivingAttributes()
                 .add(Attributes.MAX_HEALTH, 8.0)
@@ -126,5 +166,12 @@ public class SulfurVentCrab extends WaterAnimal {
                 .add(Attributes.ATTACK_DAMAGE, 2.0)
                 .add(Attributes.FOLLOW_RANGE, 12.0)
                 .add(Attributes.ARMOR, 1.0);
+    }
+
+    private static float approach(float current, float target, float amount) {
+        if (current < target) {
+            return Math.min(current + amount, target);
+        }
+        return Math.max(current - amount, target);
     }
 }

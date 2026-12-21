@@ -85,6 +85,7 @@ public class SulfurVentCrabAi {
 
     private static RunOne<SulfurVentCrab> createMovementBehaviors() {
         return new RunOne<>(ImmutableList.of(
+                Pair.of(RandomStroll.stroll(2 * IDLE_SPEED), 2),
                 Pair.of(RandomStroll.swim(IDLE_SPEED), 2),
                 Pair.of(SetEntityLookTarget.create(6.0f), 1),
                 Pair.of(new DoNothing(30, 60), 1)
