@@ -20,6 +20,7 @@ public class ItemRegisters {
 
     public static final DeferredItem<BlockItem> VENT_MOUTH = ITEMS.registerSimpleBlockItem(BlockRegisters.VENT_MOUTH);
     public static final DeferredItem<BlockItem> SULFUR_DEPOSIT = ITEMS.registerSimpleBlockItem(BlockRegisters.SULFUR_DEPOSIT);
+    public static final DeferredItem<BlockItem> MICROBIAL_MAT = ITEMS.registerSimpleBlockItem(BlockRegisters.MICROBIAL_MAT);
 
     public static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
@@ -33,6 +34,7 @@ public class ItemRegisters {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(VENT_MOUTH);
             event.accept(SULFUR_DEPOSIT);
+            event.accept(MICROBIAL_MAT);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(SULFUR_CRYSTAL);

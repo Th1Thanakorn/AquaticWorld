@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "aquaticworld:block/microbial_mat"
+      }
+    }
+  ]
+}
