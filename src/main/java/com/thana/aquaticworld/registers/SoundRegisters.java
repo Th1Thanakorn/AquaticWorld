@@ -19,6 +19,11 @@ public class SoundRegisters {
     public static final DeferredHolder<SoundEvent, SoundEvent> VENT_FIELD_LOOP = register("ambient.hydrothermal_vent_fields.loop");
     public static final DeferredHolder<SoundEvent, SoundEvent> VENT_FIELD_ADDITIONS = register("ambient.hydrothermal_vent_fields.additions");
     public static final DeferredHolder<SoundEvent, SoundEvent> VENT_FIELD_MOOD = register("ambient.hydrothermal_vent_fields.mood");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SULFUR_VENT_CRAB_AMBIENT = register("entity.sulfur_vent_crab.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SULFUR_VENT_CRAB_HURT = register("entity.sulfur_vent_crab.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SULFUR_VENT_CRAB_DEATH = register("entity.sulfur_vent_crab.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SULFUR_VENT_CRAB_ATTACK = register("entity.sulfur_vent_crab.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SULFUR_VENT_CRAB_SWIM = register("entity.sulfur_vent_crab.swim");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(AquaticWorld.MODID, name)));

@@ -7,6 +7,7 @@
   "item.aquaticworld.rubber_ball": "Rubber Ball",
   "item.aquaticworld.beach_ball": "Beach Ball",
   "item.aquaticworld.sulfur_crystal": "Sulfur Crystal",
+  "item.aquaticworld.sulfurous_chitin": "Sulfurous Chitin",
 
   "block.aquaticworld.vent_mouth": "Vent Mouth",
   "block.aquaticworld.sulfur_deposit": "Sulfur Deposit",
@@ -19,6 +20,11 @@
   "subtitles.aquaticworld.ambient.hydrothermal_vent_fields.loop": "Hydrothermal vent fields ambient",
   "subtitles.aquaticworld.ambient.hydrothermal_vent_fields.mood": "Hydrothermal vent fields ambient",
   "subtitles.aquaticworld.ambient.hydrothermal_vent_fields.additions": "Hydrothermal vent fields ambient",
+  "subtitles.aquaticworld.sulfur_vent_crab_ambient": "Sulfur vent crab moves",
+  "subtitles.aquaticworld.sulfur_vent_crab_hurt": "Sulfur vent crab hurt",
+  "subtitles.aquaticworld.sulfur_vent_crab_death": "Sulfur vent crab dies",
+  "subtitles.aquaticworld.sulfur_vent_crab_attack": "Sulfur vent crab attacks",
+  "subtitles.aquaticworld.sulfur_vent_crab_swim": "Sulfur vent crab swims",
 
   "biome.aquaticworld.hydrothermal_vent_fields": "Hydrothermal Vent Fields"
 }

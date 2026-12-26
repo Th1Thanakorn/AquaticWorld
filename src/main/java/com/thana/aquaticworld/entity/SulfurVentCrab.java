@@ -1,12 +1,13 @@
 package com.thana.aquaticworld.entity;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.thana.aquaticworld.entity.ai.SulfurVentCrabAi;
 import com.thana.aquaticworld.registers.BrainRegisters;
+import com.thana.aquaticworld.registers.SoundRegisters;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -125,7 +126,16 @@ public class SulfurVentCrab extends WaterAnimal {
             this.swimmingBlend = approach(this.swimmingBlend, this.isInWater() ? 1.0f : 0.0f, 0.15f);
             this.restingBlend = approach(this.restingBlend, this.isResting() ? 1.0f : 0.0f, 0.15f);
         }
+        if (!this.level().isClientSide()) {
+            if (this.attackAnimationRemainingTicks == 7) {
+                this.playSound(SoundRegisters.SULFUR_VENT_CRAB_ATTACK.get(), 0.8f, 1.0f);
+            }
+        }
+
         super.aiStep();
+        if (!this.level().isClientSide() && this.isAlive() && this.isInWater() && this.getDeltaMovement().horizontalDistanceSqr() > 0.0016 && this.tickCount % 40 == 0 && this.getRandom().nextInt(3) == 0) {
+            this.playSound(SoundRegisters.SULFUR_VENT_CRAB_SWIM.get(), 0.4f, 0.9f + this.getRandom().nextFloat() * 0.2f);
+        }
     }
 
     @Override
@@ -136,6 +146,26 @@ public class SulfurVentCrab extends WaterAnimal {
         else {
             super.handleEntityEvent(id);
         }
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return SoundRegisters.SULFUR_VENT_CRAB_AMBIENT.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundRegisters.SULFUR_VENT_CRAB_HURT.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundRegisters.SULFUR_VENT_CRAB_DEATH.get();
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 200;
     }
 
     public boolean isAttackAnimating() {

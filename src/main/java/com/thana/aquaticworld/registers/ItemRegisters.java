@@ -16,6 +16,7 @@ public class ItemRegisters {
     public static final DeferredItem<BeachBallItem> BEACH_BALL = ITEMS.registerItem("beach_ball", properties -> new BeachBallItem(properties, DyeColor.RED, DyeColor.WHITE));
     public static final DeferredItem<Item> SULFUR_CRYSTAL = ITEMS.registerItem("sulfur_crystal", Item::new);
     public static final DeferredItem<SpawnEggItem> SULFUR_VENT_CRAB_SPAWN_EGG = ITEMS.registerItem("sulfur_vent_crab_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegisters.SULFUR_VENT_CRAB.get())));
+    public static final DeferredItem<Item> SULFUROUS_CHITIN = ITEMS.registerItem("sulfurous_chitin", Item::new);
 
     public static final DeferredItem<BlockItem> VENT_MOUTH = ITEMS.registerSimpleBlockItem(BlockRegisters.VENT_MOUTH);
     public static final DeferredItem<BlockItem> SULFUR_DEPOSIT = ITEMS.registerSimpleBlockItem(BlockRegisters.SULFUR_DEPOSIT);
@@ -35,6 +36,7 @@ public class ItemRegisters {
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(SULFUR_CRYSTAL);
+            event.accept(SULFUROUS_CHITIN);
         }
     }
 }

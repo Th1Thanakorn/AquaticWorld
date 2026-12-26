@@ -52,5 +52,36 @@
     "sounds": [
       "aquaticworld:ambient/hydrothermal_vent_fields/mood"
     ]
+  },
+  "entity.sulfur_vent_crab.ambient": {
+    "subtitle": "subtitles.aquaticworld.sulfur_vent_crab_ambient",
+    "sounds": [
+      "aquaticworld:entity/sulfur_vent_crab/ambient_1",
+      "aquaticworld:entity/sulfur_vent_crab/ambient_2"
+    ]
+  },
+  "entity.sulfur_vent_crab.hurt": {
+    "subtitle": "subtitles.aquaticworld.sulfur_vent_crab_hurt",
+    "sounds": [
+      "aquaticworld:entity/sulfur_vent_crab/hurt"
+    ]
+  },
+  "entity.sulfur_vent_crab.death": {
+    "subtitle": "subtitles.aquaticworld.sulfur_vent_crab_death",
+    "sounds": [
+      "aquaticworld:entity/sulfur_vent_crab/death"
+    ]
+  },
+  "entity.sulfur_vent_crab.attack": {
+    "subtitle": "subtitles.aquaticworld.sulfur_vent_crab_attack",
+    "sounds": [
+      "aquaticworld:entity/sulfur_vent_crab/attack"
+    ]
+  },
+  "entity.sulfur_vent_crab.swim": {
+    "subtitle": "subtitles.aquaticworld.sulfur_vent_crab_swim",
+    "sounds": [
+        "aquaticworld:entity/sulfur_vent_crab/swim"
+    ]
   }
 }
