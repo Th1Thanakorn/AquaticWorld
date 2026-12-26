@@ -27,6 +27,7 @@ public class AquaticWorld {
         RecipeRegisters.RECIPE_SERIALIZERS.register(eventBus);
         BrainRegisters.MEMORY_MODULES.register(eventBus);
         BrainRegisters.SENSOR_TYPES.register(eventBus);
+        WorldGenRegisters.FEATURE_TYPES.register(eventBus);
 
         eventBus.addListener(EntityRegisters::registerAttributes);
         eventBus.addListener(ItemRegisters::addCreative);

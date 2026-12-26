@@ -130,7 +130,9 @@
   "features": [
     [],
     [],
-    [],
+    [
+      "aquaticworld:vent_floor_pattern"
+    ],
     [],
     [
       "aquaticworld:vent_field"
