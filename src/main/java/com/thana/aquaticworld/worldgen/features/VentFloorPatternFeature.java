@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-// Generates continuous, irregular hydrothermal floor formations.
 public class VentFloorPatternFeature implements Feature {
 
     public static final MapCodec<VentFloorPatternFeature> CODEC = MapCodec.unit(new VentFloorPatternFeature());
