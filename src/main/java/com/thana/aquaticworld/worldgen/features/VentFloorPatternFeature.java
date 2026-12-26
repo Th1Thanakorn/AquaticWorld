@@ -35,8 +35,8 @@ public class VentFloorPatternFeature implements Feature {
     private static final ResourceKey<Biome> VENT_BIOME = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(AquaticWorld.MODID, "hydrothermal_vent_fields"));
 
     // Candidate-center spacing
-    private static final int CELL_SIZE = 96;
-    private static final int MIN_CENTER_DISTANCE = 62;
+    public static final int CELL_SIZE = 96;
+    public static final int MIN_CENTER_DISTANCE = 62;
 
     // Formation dimensions and radial blending ranges
     private static final double SULFUR_RADIUS = 5.0d;
@@ -49,9 +49,9 @@ public class VentFloorPatternFeature implements Feature {
     private static final int MAX_MAGMA = 10;
 
     // Random seed offsets
-    private static final long CENTER_SALT = 0x4C7A2D19B83E5F61L;
+    public static final long CENTER_SALT = 0x4C7A2D19B83E5F61L;
+    public static final long SHAPE_SALT = 0x1E5D8B37A49C620FL;
     private static final long MAGMA_SALT = 0x73A91F42D86B5C07L;
-    private static final long SHAPE_SALT = 0x1E5D8B37A49C620FL;
     private static final long MATERIAL_SALT = 0x5B3D91E7A62C480FL;
     private static final long AXIS_SALT = 0x2F8C61A5D43B790EL;
     private static final long BLEND_SALT = 0x6A3E9D12B75C408FL;
@@ -96,7 +96,7 @@ public class VentFloorPatternFeature implements Feature {
 
                 // Voronoi noise
                 double radialBase = 2.0d * distance / (distance + pair.secondDistance());
-                double radialWarp = valueNoise(seed ^ SHAPE_SALT, x / 22.0d, z / 22.0d) * 0.035d * Mth.sin((float) (Math.PI * radialBase));
+                double radialWarp = valueNoise(seed ^ SHAPE_SALT, x / 22.0d, z / 22.0d) * 0.035d * Mth.sin(Mth.PI * radialBase);
 
                 double radial = Mth.clamp(radialBase + radialWarp, 0.0d, 1.0d);
                 double coreRadius = SULFUR_RADIUS + valueNoise(centerSeed ^ MATERIAL_SALT, dx / 4.0d, dz / 4.0d) * 1.2d;

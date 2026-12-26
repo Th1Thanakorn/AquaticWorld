@@ -141,7 +141,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "aquaticworld:microbial_mat"
+    ],
     []
   ],
   "has_precipitation": false,
