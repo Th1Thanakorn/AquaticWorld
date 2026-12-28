@@ -43,7 +43,7 @@ public class MicrobialMatBlock extends Block implements SimpleWaterloggedBlock {
         BlockPos pos = context.getClickedPos();
 
         FluidState state = level.getFluidState(pos);
-        if (state.is(FluidTags.WATER) && level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP)) {
+        if (state.is(FluidTags.WATER)) {
             return defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true);
         }
         else {

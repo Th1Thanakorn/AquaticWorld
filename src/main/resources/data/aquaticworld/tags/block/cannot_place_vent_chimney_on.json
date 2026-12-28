@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:cannot_place_basalt_pillar_on",
+    "minecraft:water"
+  ]
+}

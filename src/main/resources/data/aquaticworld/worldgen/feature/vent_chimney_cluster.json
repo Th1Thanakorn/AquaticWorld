@@ -20,7 +20,7 @@
       }
     ]
   },
-  "cannot_place_on": "#minecraft:cannot_place_basalt_pillar_on",
+  "cannot_place_on": "#aquaticworld:cannot_place_vent_chimney_on",
   "cluster_reach": 5,
   "column_count": 12,
   "column_reach": 1,

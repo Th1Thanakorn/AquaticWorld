@@ -199,10 +199,10 @@ public final class VentFieldLayout {
         int siteCount = 2 + random.nextInt(4); // 2–5 vent sites.
         List<VentSite> sites = new ArrayList<>(siteCount);
 
-        double siteSpacing = siteCount == 1 ? 0.0d : 1.25d * halfLength / (siteCount - 1);
+        double siteSpacing = 1.8d * halfLength / (siteCount - 1);
         for (int i = 0; i < siteCount; i++) {
-            double along = (i - (siteCount - 1) * 0.5d) * siteSpacing + random.nextDouble() * 2.0d - 1.0d;
-            double across = random.nextDouble() * 2.4d - 1.2d;
+            double along = (i - (siteCount - 1) * 0.5d) * siteSpacing + (random.nextDouble() * 2.0d - 1.0d) * siteSpacing * 0.10d;
+            double across = (random.nextDouble() * 2.0d - 1.0d) * halfWidth * 0.35d;
 
             int siteX = centerX + (int) Math.round(axisX * along - axisZ * across);
             int siteZ = centerZ + (int) Math.round(axisZ * along + axisX * across);
