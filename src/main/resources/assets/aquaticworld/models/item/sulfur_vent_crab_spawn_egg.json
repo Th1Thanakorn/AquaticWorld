@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aquaticworld:item/sulfur_vent_crab_spawn_egg"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P P",
+    "SNS"
+  ],
+  "key": {
+    "P": "aquaticworld:chitin_plate",
+    "S": "minecraft:prismarine_shard",
+    "N": "minecraft:nautilus_shell"
+  },
+  "result": {
+    "id": "aquaticworld:chitin_fins",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": "aquaticworld:sulfurous_chitin"
+  },
+  "result": {
+    "id": "aquaticworld:chitin_block",
+    "count": 1
+  }
+}

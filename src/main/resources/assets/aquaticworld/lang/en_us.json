@@ -8,10 +8,13 @@
   "item.aquaticworld.beach_ball": "Beach Ball",
   "item.aquaticworld.sulfur_crystal": "Sulfur Crystal",
   "item.aquaticworld.sulfurous_chitin": "Sulfurous Chitin",
+  "item.aquaticworld.chitin_plate": "Chitin Plate",
+  "item.aquaticworld.chitin_fins": "Chitin Fins",
 
   "block.aquaticworld.vent_mouth": "Vent Mouth",
   "block.aquaticworld.sulfur_deposit": "Sulfur Deposit",
   "block.aquaticworld.microbial_mat": "Microbial Mat",
+  "block.aquaticworld.chitin_block": "Chitin Block",
 
   "subtitles.aquaticworld.seal_ambient": "Seal calls",
   "subtitles.aquaticworld.seal_baby_ambient": "Baby seal calls",
