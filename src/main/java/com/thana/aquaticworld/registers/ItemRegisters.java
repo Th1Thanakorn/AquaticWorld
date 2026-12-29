@@ -31,7 +31,7 @@ public class ItemRegisters {
     public static final DeferredItem<SpawnEggItem> SULFUR_VENT_CRAB_SPAWN_EGG = ITEMS.registerItem("sulfur_vent_crab_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegisters.SULFUR_VENT_CRAB.get())));
     public static final DeferredItem<Item> SULFUROUS_CHITIN = ITEMS.registerItem("sulfurous_chitin", Item::new);
     public static final DeferredItem<Item> CHITIN_PLATE = ITEMS.registerItem("chitin_plate", Item::new);
-    public static final DeferredItem<Item> CHITIN_FINS = ITEMS.registerItem("chitin_fins", properties -> new Item(properties.stacksTo(1).equippable(EquipmentSlot.FEET).attributes(ATTRIBUTES.addSingleton(Attributes.WATER_MOVEMENT_EFFICIENCY, "chitin_fins_water_movement", 0.8D, EquipmentSlotGroup.FEET)).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.FEET).setAsset(CHITIN_FINS_ASSET).build())));
+    public static final DeferredItem<Item> CHITIN_FINS = ITEMS.registerItem("chitin_fins", properties -> new Item(properties.stacksTo(1).equippable(EquipmentSlot.FEET).attributes(ATTRIBUTES.addSingleton(Attributes.WATER_MOVEMENT_EFFICIENCY, "chitin_fins_water_movement", 0.8D, EquipmentSlotGroup.FEET)).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.FEET).setAsset(CHITIN_FINS_ASSET).build()).repairable(CHITIN_PLATE.get())));
 
     public static final DeferredItem<BlockItem> VENT_MOUTH = ITEMS.registerSimpleBlockItem(BlockRegisters.VENT_MOUTH);
     public static final DeferredItem<BlockItem> SULFUR_DEPOSIT = ITEMS.registerSimpleBlockItem(BlockRegisters.SULFUR_DEPOSIT);
